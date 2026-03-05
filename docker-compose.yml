@@ -1,6 +1,9 @@
+# Сайт crbiz.ru — контейнер crbiz, порт 8081 (8080 занят другим сайтом).
+# На VDS: пробросить 8081, в reverse-proxy указать upstream на localhost:8081 для crbiz.ru.
 services:
   web:
     build: .
+    container_name: crbiz
     ports:
-      - "80:80"
+      - "8081:80"
     restart: unless-stopped
